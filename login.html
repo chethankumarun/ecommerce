@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Page</title>
+
+    <link rel="stylesheet" href="login.css">
+
+</head>
+
+<body>
+
+    <h1>User Registration</h1>
+
+    <form id="registerForm">
+
+        <input type="text"
+               id="fullname"
+               placeholder="Full Name"
+               class="name">
+
+        <br><br>
+
+        <input type="email"
+               id="email"
+               placeholder="Email"
+               class="name">
+
+        <br><br>
+
+        <input type="password"
+               id="password"
+               placeholder="Password"
+               class="name">
+
+        <br><br>
+
+        <button type="submit">
+            Register
+        </button>
+
+    </form>
+
+    <hr>
+    <div id="products"></div>
+    </body>
+    </html>
+
+
+    <script>
+
+document.getElementById("registerForm")
+.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const data = {
+
+        fullname:
+        document.getElementById("fullname").value,
+
+        email:
+        document.getElementById("email").value,
+
+        password:
+        document.getElementById("password").value
+    };
+
+    const response = await fetch(
+        "http://localhost:3000/register",
+    {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type":"application/json"
+        },
+
+        body: JSON.stringify(data)
+    });
+
+    const result = await response.text();
+
+    alert(result);
+
+    
+    // REDIRECT TO PRODUCTS PAGE
+
+    window.location.href = "product.html";
+});
+
+</script>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Products</title>
+
+</head>
+
+<body>
+
+    <h1>Products</h1>
+
+    <div id="products"></div>
+
+
+
+    <script>
+
+        // LOAD PRODUCTS
+
+        async function loadProducts(){
+
+            const response = await fetch(
+                "http://localhost:3000/products"
+            );
+
+            const products = await response.json();
+
+            let output = "";
+
+            products.forEach(product => {
+
+                output += `
+
+                    <div style="
+                        border:1px solid black;
+                        margin:10px;
+                        padding:10px;
+                        width:250px;
+                    ">
+
+                        <img
+                            src="${product.image}"
+                            width="200"
+                            height="200"
+                        >
+
+                        <h3>
+                            ${product.product_name}
+                        </h3>
+
+                        <p>
+                            Price: ₹${product.price}
+                        </p>
+                        <p>
+                            rating:${product.ratings}
+                        </p>
+                        <p>
+                            brand:${product.brand}
+                        </p>
+                        <button onclick="
+                            addToCart(${product.product_id})
+                        ">
+                            Add To Cart
+                        </button>
+
+                    </div>
+
+                    <br>
+                `;
+            });
+
+            document.getElementById("products")
+            .innerHTML = output;
+        }
+
+
+
+
+        // ADD TO CART
+
+        async function addToCart(productId){
+
+            const data = {
+
+                user_id: 1,
+                product_id: productId,
+                quantity: 1
+            };
+
+            const response = await fetch(
+                "http://localhost:3000/add-to-cart",
+            {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type":"application/json"
+                },
+
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.text();
+
+            alert(result);
+        }
+
+
+
+        // CALL FUNCTION
+
+        loadProducts();
+
+    </script>
+
+</body>
+</html>

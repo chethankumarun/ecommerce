@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Commerce Website</title>
+    
+</head>
+<body>
+
+<h1>User Registration</h1>
+
+<form id="registerForm">
+
+    <input type="text" id="fullname" placeholder="Full Name"><br><br>
+
+    <input type="email" id="email" placeholder="Email"><br><br>
+
+    <input type="password" id="password" placeholder="Password"><br><br>
+
+    <button type="submit">Register</button>
+
+</form>
+
+<hr>
+
+<h1>Products</h1>
+
+<button onclick="loadProducts()">Load Products</button>
+
+<div id="products"></div>
+
+<script>
+
+
+// REGISTER USER
+
+document.getElementById("registerForm")
+.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const data = {
+        fullname: document.getElementById("fullname").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value
+    };
+
+    const response = await fetch("http://localhost:3000/register", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type":"application/json"
+        },
+
+        body: JSON.stringify(data)
+    });
+
+    const result = await response.text();
+
+    alert(result);
+});
+
+
+
+
+// LOAD PRODUCTS
+
+async function loadProducts(){
+
+    const response = await fetch("http://localhost:3000/products");
+
+    const products = await response.json();
+
+    let output = "";
+
+    products.forEach(product => {
+
+        output += `
+
+            <div style="border:1px solid black;
+                        margin:10px;
+                        padding:10px;">
+
+                <h3>${product.product_name}</h3>
+
+                <p>Price: ₹${product.price}</p>
+
+                <button onclick="addToCart(${product.product_id})">
+                    Add To Cart
+                </button>
+
+            </div>
+        `;
+    });
+
+    document.getElementById("products").innerHTML = output;
+}
+
+
+
+
+// ADD TO CART
+
+async function addToCart(productId){
+
+    const data = {
+
+        user_id: 1,
+        product_id: productId,
+        quantity: 1
+    };
+
+    const response = await fetch(
+        "http://localhost:3000/add-to-cart",
+        {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type":"application/json"
+        },
+
+        body: JSON.stringify(data)
+    });
+
+    const result = await response.text();
+
+    alert(result);
+}
+
+</script>
+
+</body>
+</html>
